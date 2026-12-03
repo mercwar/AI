@@ -1,11 +1,11 @@
 <!--
 - AIFVS-ARTIFACT
 - @id: AVIS-STUDIO-HTML-001
-- @version: 1.5.0
+- @version: 1.6.0
 - @nexus_root: NEXUS.ROOT.V3
 - @visibility: PUBLIC_INDEX
 - @deps: [AVIS-LAYOUT-CSS-002A, AVIS-COMPONENTS-CSS-002B, AVIS-STUDIO-ENGINE-003, AVIS-STUDIO-UI-004]
-- @description: Human-friendly AI Project Setup Studio with AVIS-DATALAKE popup integration and split CSS architecture.
+- @description: Human-friendly AI Project Setup Studio with AVIS-DATALAKE URL loader, textarea clear buttons, and full User Manual.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -20,22 +20,19 @@
 <body>
 
 <header>
-<header>
   <div class="header-top-row">
-
-<div style="display: inline-block; padding: 6px 14px; border-radius: 6px; background: rgba(10, 12, 18, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08);">
-  <h4 style="font-weight: 400; font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; font-family: system-ui, -apple-system, sans-serif;">
-  Mercwar AI.AVIS Studio
-</h4>
-</div>
-
+    <div style="display: inline-block; padding: 6px 14px; border-radius: 6px; background: rgba(10, 12, 18, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08);">
+      <h4 style="font-weight: 400; font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; font-family: system-ui, -apple-system, sans-serif;">
+        Mercwar AI.AVIS Studio
+      </h4>
+    </div>
 
     <div class="header-uplinks">
       <span class="uplink-item">
         This Uplink:
         <a href="https://cron.iblogger.org/Station" target="_blank" rel="noopener noreferrer" class="mercwar-title-link" title="Goto Cyborg Station">Cyborg Station</a>
       </span>
-	        <span class="uplink-item">
+      <span class="uplink-item">
         Next Uplink:
         <a href="https://github.com/mercwar" target="_blank" rel="noopener noreferrer" class="mercwar-title-link" title="Visit Mercwar on GitHub">Mercwar GitHub</a>
       </span>
@@ -46,79 +43,77 @@
     </div>
   </div>
 
-<ol class="header-steps">
-  <li><strong>Create your Topic:</strong> Enter a project name and choose an AI specialty in Step 1.</li>
-  <li><strong>Add a Program:</strong> Select a ready-made <code>.ref</code> file layout starter pack.</li>
-  <li><strong>Copy &amp; Paste into AI:</strong> Click <strong>Copy Setup Script to Clipboard</strong>  and paste it as your first message in a new (ChatGPT, Gemini,..) chat window.</li>
-<li><strong>Start Building:</strong> After the AI replies "Ready," tell it what you want to build—or type (example.<code>/body GAME-LOOP-001</code> )to have itaccess a  specific file from your program.</li>
-
-</ol>
-
+  <ol class="header-steps">
+    <li><strong>Create your Topic:</strong> Enter a project name and choose an AI specialty in Step 1.</li>
+    <li><strong>Add a Program:</strong> Load a <code>.ref</code> starter pack, paste a datalake URL, or upload local files in Step 2.</li>
+    <li><strong>Copy &amp; Paste into AI:</strong> Click <strong>Copy Setup Script to Clipboard</strong> in Step 3 and paste it as Message #1 in a fresh AI chat.</li>
+    <li><strong>Start Building:</strong> After the AI replies <em>"Ready,"</em> use <code>/headers</code>, <code>/body FILE-ID</code>, or <code>/check</code> to build file-by-file.</li>
+  </ol>
 </header>
 
 <!--
 - AIFVS-ARTIFACT
 - @id: AVIS-HELP-SECTION-006
-- @version: 1.0.0
+- @version: 2.0.0
 - @nexus_root: NEXUS.ROOT.V3
 - @visibility: PUBLIC_INDEX
-- @description: Interactive HTML help guide explaining the reasoning and behind-the-scenes flow between each setup step.
+- @description: Comprehensive User Manual for Mercwar AI.AVIS Studio, .REF blueprints, AVIS-DATALAKE URLs, and AI build commands.
 -->
 <details class="help-guide">
-  <summary>How It Works: Why These 4 Steps Make the AI Smarter (Click to Expand Guide)</summary>
+  <summary>User Manual: Complete Guide to Mercwar AI.AVIS Studio (Click to Expand)</summary>
 
   <div class="help-body">
     <p class="help-intro">
-      <strong>The Problem with Normal AI Chats:</strong> When you ask a standard AI chat window to build a large app or game all at once, it runs out of memory, forgets earlier files, and breaks connections between scripts. <strong>Mercwar AVIS</strong> solves this by giving the AI a lightweight table of contents first, then building one file at a time.
+      <strong>What AVIS Studio Does:</strong> Asking a standard AI chat to generate an entire multi-file project in one prompt causes context loss, broken imports, and truncated code. <strong>Mercwar AVIS</strong> separates your project into a compact <code>.ref</code> blueprint manifest first, then builds or edits one module at a time with full dependency awareness.
     </p>
 
     <div class="help-step-block">
-      <h3>1. Why You "Create Your Topic" First</h3>
-      <p>
-        <strong>What happens:</strong> Your project name, specialty, and folder list lock the AI into a specific developer role before it writes a single line of code.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Instead of guessing what programming language or folder layout you prefer, the AI follows strict rules for where every file lives—preventing messy, unorganized code.
-      </p>
+      <h3>1. Step 1 — Configure Project Identity &amp; Role</h3>
+      <ul>
+        <li><strong>Project Name:</strong> Sets the workspace title embedded into the generated AI bootstrap prompt.</li>
+        <li><strong>AI Assistant Specialty:</strong> Locks the AI into a targeted engineering persona (General Builder, Game Forge, Full-Stack Web, Datalake/JSON, or CLI/Automation).</li>
+        <li><strong>Programming Languages &amp; Tools:</strong> Constrains syntax, libraries, and runtime conventions (e.g., <code>Vanilla JS / HTML5 / JSON</code>).</li>
+        <li><strong>Project Folder Structure:</strong> Defines the exact directory paths the AI is permitted to assign to new files.</li>
+        <li><strong>Save this ref in the AVIS-DATALAKE:</strong> Opens the AVIS-DATALAKE portal so you can archive or publish your <code>.ref</code> blueprint record.</li>
+      </ul>
     </div>
 
     <div class="help-step-block">
-      <h3>2. Why You "Add a Program" (<code>.ref</code> Blueprint Pack)</h3>
-      <p>
-        <strong>What happens:</strong> A <code>.ref</code> file is like a master blueprint or shipping manifest. It lists every file's ID, path, and function names—without loading thousands of lines of heavy source code.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Because the blueprint is tiny, the AI keeps the entire project map in its active memory without slowing down or hitting word limits.
-      </p>
+      <h3>2. Step 2 — Load or Build Your <code>.REF</code> Blueprint</h3>
+      <ul>
+        <li><strong>Starter Program Packs:</strong> Pick a pre-built program from the dropdown and click <strong>Add Selected Programs</strong> (or <strong>Add All Programs</strong>).</li>
+        <li><strong>Load .REF from AVIS-DATALAKE URL:</strong> Paste a direct link to any <code>.ref</code> file or JSON datalake record (GitHub <code>/blob/</code> links auto-convert to raw file URLs) and click <strong>Load .REF URL</strong>.</li>
+        <li><strong>Inspect, Edit, or Upload Custom Programs:</strong> Expand this drawer to upload a local folder or <code>.ref</code>/source files, manually append a custom file header using the File ID/Path/Depends fields, or edit the <strong>Raw Programs Registry (AVIS.REF)</strong> directly.</li>
+        <li><strong>Clear Raw Registry / Remove All:</strong> Use <strong>Clear Raw Text</strong> to wipe the registry textarea or <strong>Remove All</strong> to reset all loaded blueprints.</li>
+      </ul>
     </div>
 
     <div class="help-step-block">
-      <h3>3. Why You Paste the Script into a Brand-New Chat Window</h3>
-      <p>
-        <strong>What happens:</strong> Pasting the setup script as Message #1 programs the chat window with AVIS rules and loads your blueprint into the AI's working memory.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Starting in a fresh chat prevents old conversations from confusing the AI. Waiting for the AI to reply <em>"Ready"</em> confirms that it has read and locked in your blueprint.
-      </p>
+      <h3>3. Step 3 — Generate, Export, and Launch Your AI Session</h3>
+      <ul>
+        <li><strong>Copy Setup Script to Clipboard:</strong> Copies the complete system prompt + loaded <code>.ref</code> manifest. Paste it as the <strong>very first message</strong> in a brand-new chat session (ChatGPT, Gemini, Claude, or local LLM).</li>
+        <li><strong>Refresh Script:</strong> Recompiles the setup script after manual edits to Step 1 or the raw registry.</li>
+        <li><strong>Save as .txt / Save Blueprint (.REF):</strong> Downloads either the full AI bootstrap script (<code>.txt</code>) or the standalone blueprint manifest (<code>.ref</code>) for reuse.</li>
+        <li><strong>Clear Draft:</strong> Clears the generated output box when starting fresh.</li>
+      </ul>
     </div>
 
     <div class="help-step-block">
-      <h3>4. Why You Build One File at a Time (<code>/body</code>)</h3>
-      <p>
-        <strong>What happens:</strong> When you type a command like <code>/body GAME-LOOP-001</code>, the AI looks up that exact file in your blueprint, checks which other files depend on it, and writes complete, ready-to-save code for just that file.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Every file is guaranteed to match the rest of your project, and you never get cut-off responses or half-finished code blocks.
-      </p>
+      <h3>4. AI Chat Commands (After the AI Replies "Ready")</h3>
+      <ul>
+        <li><code>/headers</code> — Instructs the AI to architect and output new <code>AIFVS-HEADER</code> entries for features you describe, without writing full code yet.</li>
+        <li><code>/body FILE-ID</code> — Generates the complete, production-ready source code for one specific blueprint ID (e.g., <code>/body GAME-LOOP-001</code>), honoring all listed <code>@deps</code> and <code>@exports</code>.</li>
+        <li><code>/check</code> — Audits your entire loaded <code>.ref</code> dependency graph for missing IDs, circular dependencies, or mismatched function signatures.</li>
+      </ul>
     </div>
   </div>
 </details>
 
-
   <!-- STEP 1: CHOOSE YOUR AI ASSISTANT SETUP -->
   <section class="card">
-  <div style="display: flex; justify-content: flex-end; margin-bottom: 0.65rem;">   <button type="button" id="saveDatalakeBtn" class="datalake" onclick="window.open('https://cron.iblogger.org/AVIS-DATALAKE', 'AVISDatalakePopup', 'width=1200,height=900,resizable=yes,scrollbars=yes')">Save this ref in the AVIS-DATALAKE</button>
- </div>
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 0.65rem;">
+      <button type="button" id="saveDatalakeBtn" class="datalake" onclick="window.open('https://cron.iblogger.org/AVIS-DATALAKE', 'AVISDatalakePopup', 'width=1200,height=900,resizable=yes,scrollbars=yes')">Save this ref in the AVIS-DATALAKE</button>
+    </div>
     <h2>Step 1: Describe Your Project &amp; AI Role</h2>
     <p class="hint section-lead">
       Tell the AI what you are building and what kind of developer persona it should adopt.
@@ -180,11 +175,12 @@
     <div class="grid-2 row-gap">
       <div>
         <label for="refUrlInput">Load .REF from AVIS-DATALAKE URL</label>
-        <input id="refUrlInput" type="url" placeholder="Build the url in NEXUS or use yoru own.." value="https://mercwar.github.io/"/>
+        <input id="refUrlInput" type="url" placeholder="Build the url in NEXUS or use your own..." value="https://mercwar.github.io/" />
         <span class="hint" id="refUrlStatus"></span>
       </div>
       <div class="btn-row align-end">
         <button type="button" id="loadRefUrlBtn">Load .REF URL</button>
+        <button type="button" id="clearRefUrlBtn" class="secondary">Clear URL</button>
       </div>
     </div>
 
@@ -238,7 +234,10 @@
       </div>
 
       <div class="row-gap">
-        <label for="initialHeaders">Raw Programs Registry (AVIS.REF)</label>
+        <div class="label-bar">
+          <label for="initialHeaders">Raw Programs Registry (AVIS.REF)</label>
+          <button type="button" id="clearInitialHeadersBtn" class="danger small">Clear Raw Registry</button>
+        </div>
         <textarea id="initialHeaders" placeholder="Loaded file blueprints appear here..."></textarea>
       </div>
     </details>
@@ -246,7 +245,7 @@
 
   <!-- STEP 3: COPY & PASTE INTO AI CHAT -->
   <section class="card">
-  <h1><font color="#cbdc19">Program Draft</font></h1>
+    <h1><font color="#cbdc19">Program Draft</font></h1>
     <h2>Step 3: Copy &amp; Paste this Into Your AI Chat Window</h2>
     <p class="hint section-lead">
       Open a brand-new chat in your favorite AI tool, paste the script below as your <strong>first message</strong>, and wait for it to confirm it is ready.
@@ -257,7 +256,8 @@
       <button type="button" id="generateBtn" class="secondary">Refresh Script</button>
       <button type="button" id="downloadKernelBtn" class="secondary">Save as .txt</button>
       <button type="button" id="downloadRefBtn" class="secondary">Save Blueprint (.REF)</button>
-        <span id="status"></span>
+      <button type="button" id="clearOutputBtn" class="danger">Clear Draft</button>
+      <span id="status"></span>
     </div>
 
     <textarea id="output" readonly></textarea>
@@ -276,9 +276,32 @@
     (function () {
       const urlInput = document.getElementById("refUrlInput");
       const loadBtn = document.getElementById("loadRefUrlBtn");
+      const clearUrlBtn = document.getElementById("clearRefUrlBtn");
       const statusEl = document.getElementById("refUrlStatus");
       const headersTextarea = document.getElementById("initialHeaders");
+      const clearInitialHeadersBtn = document.getElementById("clearInitialHeadersBtn");
+      const outputTextarea = document.getElementById("output");
+      const clearOutputBtn = document.getElementById("clearOutputBtn");
       const generateBtn = document.getElementById("generateBtn");
+      const mainStatusEl = document.getElementById("status");
+
+      clearUrlBtn.addEventListener("click", function () {
+        urlInput.value = "";
+        statusEl.textContent = "";
+        urlInput.focus();
+      });
+
+      clearInitialHeadersBtn.addEventListener("click", function () {
+        headersTextarea.value = "";
+        headersTextarea.dispatchEvent(new Event("input", { bubbles: true }));
+        headersTextarea.dispatchEvent(new Event("change", { bubbles: true }));
+        statusEl.textContent = "Raw registry cleared.";
+      });
+
+      clearOutputBtn.addEventListener("click", function () {
+        outputTextarea.value = "";
+        if (mainStatusEl) mainStatusEl.textContent = "Draft cleared.";
+      });
 
       loadBtn.addEventListener("click", async function () {
         let url = urlInput.value.trim();
@@ -311,6 +334,6 @@
       });
     })();
   </script>
- 
+
 </body>
 </html>
