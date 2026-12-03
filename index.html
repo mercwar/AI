@@ -1,266 +1,403 @@
-<!--
- * AIFVS-ARTIFACT
- * @id: AVIS-STUDIO-HTML-001
- * @version: 1.5.0
- * @nexus_root: NEXUS.ROOT.V3
- * @visibility: PUBLIC_INDEX
- * @deps: [AVIS-LAYOUT-CSS-002A, AVIS-COMPONENTS-CSS-002B, AVIS-STUDIO-ENGINE-003, AVIS-STUDIO-UI-004]
- * @description: Human-friendly AI Project Setup Studio with AVIS-DATALAKE popup integration and split CSS architecture.
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mercwar AVIS — AI Project Setup Studio</title>
-  <link rel="stylesheet" href="app/avisStudio.css?v=4" />
-  <link rel="stylesheet" href="app/avisStudio1.css?v=4" />
-  <link rel="stylesheet" href="app/avisStudio2.css?v=4" />
+  <title>AVIS-DATALAKE — .REF Loader &amp; Record Builder</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121722;
+      --panel-2: #0e131c;
+      --border: #253047;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #00f2ff;
+      --gold: #ffd700;
+      --ok: #2ecc71;
+      --err: #ff5c5c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+    h1, h2 {
+      margin: 0 0 0.6rem 0;
+      font-weight: 600;
+    }
+    h1 { font-size: 1.25rem; color: var(--accent); letter-spacing: 0.04em; }
+    h2 { font-size: 1rem; color: var(--gold); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
+    }
+    label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.52rem 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    button {
+      background: #17273b;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.52rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1f3550; }
+    button.secondary {
+      border-color: var(--border);
+      background: var(--panel-2);
+    }
+    button.secondary:hover { border-color: var(--muted); }
+    .status {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <div class="card">
+      <h1>AVIS-DATALAKE :: .REF Loader &amp; Record Editor</h1>
+      <div class="grid-2">
+        <div class="field">
+          <label for="datalakeUrl">AVIS-DATALAKE Endpoint or .REF File URL</label>
+          <input id="datalakeUrl" type="url" value="https://cron.iblogger.org/AVIS-DATALAKE/avis.php" placeholder="https://.../file.ref or avis.php?id=..." />
+        </div>
+        <div class="field">
+          <label for="localRefPicker">Or Load Local .REF / .JSON File</label>
+          <input id="localRefPicker" type="file" accept=".ref,.json,.txt,text/*" />
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" id="loadRemoteBtn">Load From URL</button>
+        <button type="button" id="syncFromRawBtn" class="secondary">Parse Raw .REF Into Form</button>
+        <span id="statusMsg" class="status">Ready.</span>
+      </div>
+    </div>
 
-<header>
-<header>
-  <div class="header-top-row">
+    <form id="refForm" class="card" onsubmit="return false;">
+      <h2>AVIS-DATALAKE Record Controls (REF-form)</h2>
 
-<div style="display: inline-block; padding: 6px 14px; border-radius: 6px; background: rgba(10, 12, 18, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08);">
-  <h4 style="font-weight: 400; font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; font-family: system-ui, -apple-system, sans-serif;">
-  Mercwar AI.AVIS Studio
-</h4>
-</div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="add" selected>add</option>
+            <option value="update">update</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="formId">Form ID</label>
+          <input id="formId" type="text" value="REF-form" />
+        </div>
+        <div class="field">
+          <label for="fileTitle">File Title</label>
+          <input id="fileTitle" type="text" value="AVIS_Studio_Test_Ref" />
+        </div>
+      </div>
 
+      <div class="grid-2">
+        <div class="field">
+          <label for="ownerId">Owner ID</label>
+          <input id="ownerId" type="text" value="mercwar" />
+        </div>
+        <div class="field">
+          <label for="ownerEmail">Owner Email</label>
+          <input id="ownerEmail" type="email" value="mercwar01@hotmail.com" />
+        </div>
+      </div>
 
-    <div class="header-uplinks">
-      <span class="uplink-item">
-        This Uplink:
-        <a href="https://cron.iblogger.org/Station" target="_blank" rel="noopener noreferrer" class="mercwar-title-link" title="Goto Cyborg Station">Cyborg Station</a>
-      </span>
-	        <span class="uplink-item">
-        Next Uplink:
-        <a href="https://github.com/mercwar" target="_blank" rel="noopener noreferrer" class="mercwar-title-link" title="Visit Mercwar on GitHub">Mercwar GitHub</a>
-      </span>
-      <span class="uplink-item">
-        Powered by:
-        <a href="https://cron.iblogger.org/NEXUS" target="_blank" rel="noopener noreferrer" class="mercwar-title-link" title="Use the NEXUS Portal FREE">NEXUS</a>
-      </span>
+      <div class="grid-2">
+        <div class="field">
+          <label for="trackingUuid">Tracking UUID</label>
+          <input id="trackingUuid" type="text" value="550e8400-e29b-41d4-a716-446655440000" />
+        </div>
+        <div class="field">
+          <label for="trackingVersion">Tracking Version</label>
+          <input id="trackingVersion" type="text" value="v1.0.0" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="refType">Ref Type</label>
+          <input id="refType" type="text" value="AVIS-REF" />
+        </div>
+        <div class="field">
+          <label for="aidlFile">AIDL File / Source URL</label>
+          <input id="aidlFile" type="text" value="https://githubusercontent.com" />
+        </div>
+        <div class="field">
+          <label for="projectName">Project Name</label>
+          <input id="projectName" type="text" value="Mercwar AVIS Workspace" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="windowRole">Window / Engine Role</label>
+          <input id="windowRole" type="text" value="AVIS Header/Body Build Engine" />
+        </div>
+        <div class="field">
+          <label for="targetStack">Target Stack</label>
+          <input id="targetStack" type="text" value="Vanilla JS / HTML5 / JSON" />
+        </div>
+        <div class="field">
+          <label for="directories">Directories</label>
+          <input id="directories" type="text" value="/VERSION 1/, /VERSION 2/, /VERSION 3/, /dl/, /SYMBOLIC/, /GEMINI/" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rawRefContent">Set of .REF Headers / Payload Content (Paste Raw .REF Here)</label>
+        <textarea id="rawRefContent" placeholder="/* AIFVS-HEADER @id: NODE-FETCH-002 @path: /dl/nodeFetch.js @version: 1.0.0 @deps: [CORE-LOOP-001] @exports: loadDatalakeNode(nodeId) -> Promise @schema: {} */">/* AIFVS-HEADER @id: NODE-FETCH-002 @path: /dl/nodeFetch.js @version: 1.0.0 @deps: [CORE-LOOP-001] @exports: loadDatalakeNode(nodeId) -> Promise @schema: {} */</textarea>
+      </div>
+
+      <div class="row">
+        <button type="button" id="copyRawBtn">Copy Raw .REF</button>
+        <button type="button" id="copyJsonBtn">Copy Datalake JSON Record</button>
+        <button type="button" id="refreshPreviewBtn" class="secondary">Refresh JSON Preview</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <h2>Generated Datalake JSON Record (Ready to Paste)</h2>
+      <div class="field">
+        <label for="jsonOutput">JSON Payload</label>
+        <textarea id="jsonOutput" readonly></textarea>
+      </div>
     </div>
   </div>
 
-<ol class="header-steps">
-  <li><strong>Create your Topic:</strong> Enter a project name and choose an AI specialty in Step 1.</li>
-  <li><strong>Add a Program:</strong> Select a ready-made <code>.ref</code> file layout starter pack.</li>
-  <li><strong>Copy &amp; Paste into AI:</strong> Click <strong>Copy Setup Script to Clipboard</strong>  and paste it as your first message in a new (ChatGPT, Gemini,..) chat window.</li>
-<li><strong>Start Building:</strong> After the AI replies "Ready," tell it what you want to build—or type (example.<code>/body GAME-LOOP-001</code> )to have itaccess a  specific file from your program.</li>
+  <script>
+    const els = {
+      datalakeUrl: document.getElementById("datalakeUrl"),
+      localRefPicker: document.getElementById("localRefPicker"),
+      loadRemoteBtn: document.getElementById("loadRemoteBtn"),
+      syncFromRawBtn: document.getElementById("syncFromRawBtn"),
+      copyRawBtn: document.getElementById("copyRawBtn"),
+      copyJsonBtn: document.getElementById("copyJsonBtn"),
+      refreshPreviewBtn: document.getElementById("refreshPreviewBtn"),
+      statusMsg: document.getElementById("statusMsg"),
+      method: document.getElementById("method"),
+      formId: document.getElementById("formId"),
+      fileTitle: document.getElementById("fileTitle"),
+      ownerId: document.getElementById("ownerId"),
+      ownerEmail: document.getElementById("ownerEmail"),
+      trackingUuid: document.getElementById("trackingUuid"),
+      trackingVersion: document.getElementById("trackingVersion"),
+      refType: document.getElementById("refType"),
+      aidlFile: document.getElementById("aidlFile"),
+      projectName: document.getElementById("projectName"),
+      windowRole: document.getElementById("windowRole"),
+      targetStack: document.getElementById("targetStack"),
+      directories: document.getElementById("directories"),
+      rawRefContent: document.getElementById("rawRefContent"),
+      jsonOutput: document.getElementById("jsonOutput")
+    };
 
-</ol>
+    function setStatus(text, type = "") {
+      els.statusMsg.textContent = text;
+      els.statusMsg.className = "status" + (type ? " " + type : "");
+    }
 
-</header>
+    function buildRecord() {
+      return {
+        method: els.method.value.trim() || "add",
+        form_id: els.formId.value.trim() || "REF-form",
+        file: {
+          title: els.fileTitle.value.trim()
+        },
+        owner: {
+          id: els.ownerId.value.trim(),
+          email: els.ownerEmail.value.trim()
+        },
+        tracking: {
+          uuid: els.trackingUuid.value.trim(),
+          version: els.trackingVersion.value.trim()
+        },
+        home: {
+          payload_content: els.rawRefContent.value.trim()
+        },
+        ref: {
+          type: els.refType.value.trim() || "AVIS-REF",
+          aidl_file: els.aidlFile.value.trim(),
+          projectName: els.projectName.value.trim(),
+          windowRole: els.windowRole.value.trim(),
+          targetStack: els.targetStack.value.trim(),
+          directories: els.directories.value.trim()
+        }
+      };
+    }
 
-<!--
- * AIFVS-ARTIFACT
- * @id: AVIS-HELP-SECTION-006
- * @version: 1.0.0
- * @nexus_root: NEXUS.ROOT.V3
- * @visibility: PUBLIC_INDEX
- * @description: Interactive HTML help guide explaining the reasoning and behind-the-scenes flow between each setup step.
--->
-<details class="help-guide">
-  <summary>How It Works: Why These 4 Steps Make the AI Smarter (Click to Expand Guide)</summary>
+    function updatePreview() {
+      els.jsonOutput.value = JSON.stringify(buildRecord(), null, 2);
+    }
 
-  <div class="help-body">
-    <p class="help-intro">
-      <strong>The Problem with Normal AI Chats:</strong> When you ask a standard AI chat window to build a large app or game all at once, it runs out of memory, forgets earlier files, and breaks connections between scripts. <strong>Mercwar AVIS</strong> solves this by giving the AI a lightweight table of contents first, then building one file at a time.
-    </p>
+    function applyLoadedData(rawText, sourceName) {
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) {
+        setStatus("Loaded content is empty.", "err");
+        return;
+      }
 
-    <div class="help-step-block">
-      <h3>1. Why You "Create Your Topic" First</h3>
-      <p>
-        <strong>What happens:</strong> Your project name, specialty, and folder list lock the AI into a specific developer role before it writes a single line of code.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Instead of guessing what programming language or folder layout you prefer, the AI follows strict rules for where every file lives—preventing messy, unorganized code.
-      </p>
-    </div>
+      if (trimmed.startsWith("{")) {
+        try {
+          const obj = JSON.parse(trimmed);
+          const record = obj.record && typeof obj.record === "object" ? obj.record : obj;
 
-    <div class="help-step-block">
-      <h3>2. Why You "Add a Program" (<code>.ref</code> Blueprint Pack)</h3>
-      <p>
-        <strong>What happens:</strong> A <code>.ref</code> file is like a master blueprint or shipping manifest. It lists every file's ID, path, and function names—without loading thousands of lines of heavy source code.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Because the blueprint is tiny, the AI keeps the entire project map in its active memory without slowing down or hitting word limits.
-      </p>
-    </div>
+          if (record.method) els.method.value = record.method;
+          if (record.form_id) els.formId.value = record.form_id;
+          if (record.file?.title) els.fileTitle.value = record.file.title;
+          if (record.owner?.id) els.ownerId.value = record.owner.id;
+          if (record.owner?.email) els.ownerEmail.value = record.owner.email;
+          if (record.tracking?.uuid) els.trackingUuid.value = record.tracking.uuid;
+          if (record.tracking?.version) els.trackingVersion.value = record.tracking.version;
 
-    <div class="help-step-block">
-      <h3>3. Why You Paste the Script into a Brand-New Chat Window</h3>
-      <p>
-        <strong>What happens:</strong> Pasting the setup script as Message #1 programs the chat window with AVIS rules and loads your blueprint into the AI's working memory.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Starting in a fresh chat prevents old conversations from confusing the AI. Waiting for the AI to reply <em>"Ready"</em> confirms that it has read and locked in your blueprint.
-      </p>
-    </div>
+          if (record.ref && typeof record.ref === "object") {
+            if (record.ref.type) els.refType.value = record.ref.type;
+            if (record.ref.aidl_file) els.aidlFile.value = record.ref.aidl_file;
+            if (record.ref.projectName) els.projectName.value = record.ref.projectName;
+            if (record.ref.windowRole) els.windowRole.value = record.ref.windowRole;
+            if (record.ref.targetStack) els.targetStack.value = record.ref.targetStack;
+            if (record.ref.directories) els.directories.value = record.ref.directories;
+          }
 
-    <div class="help-step-block">
-      <h3>4. Why You Build One File at a Time (<code>/body</code>)</h3>
-      <p>
-        <strong>What happens:</strong> When you type a command like <code>/body GAME-LOOP-001</code>, the AI looks up that exact file in your blueprint, checks which other files depend on it, and writes complete, ready-to-save code for just that file.
-      </p>
-      <p>
-        <strong>Why it matters:</strong> Every file is guaranteed to match the rest of your project, and you never get cut-off responses or half-finished code blocks.
-      </p>
-    </div>
-  </div>
-</details>
+          const payload =
+            record.home?.payload_content ??
+            record.payload_content ??
+            record.ref_content ??
+            record.content ??
+            "";
+          if (payload) {
+            els.rawRefContent.value = String(payload);
+          }
 
+          updatePreview();
+          setStatus(`Loaded JSON datalake record from ${sourceName}.`, "ok");
+          return;
+        } catch (_) {
+          // Treat as raw .ref text if JSON parse fails
+        }
+      }
 
-  <!-- STEP 1: CHOOSE YOUR AI ASSISTANT SETUP -->
-  <section class="card">
-  <div style="display: flex; justify-content: flex-end; margin-bottom: 0.65rem;">   <button type="button" id="saveDatalakeBtn" class="datalake" onclick="window.open('https://cron.iblogger.org/AVIS-DATALAKE', 'AVISDatalakePopup', 'width=1200,height=550,resizable=yes,scrollbars=yes')">Save this ref in the AVIS-DATALAKE</button>
- </div>
-    <h2>Step 1: Describe Your Project &amp; AI Role</h2>
-    <p class="hint section-lead">
-      Tell the AI what you are building and what kind of developer persona it should adopt.
-    </p>
+      els.rawRefContent.value = trimmed;
+      if (!els.fileTitle.value.trim()) {
+        els.fileTitle.value = sourceName.replace(/\.[^/.]+$/, "");
+      }
+      updatePreview();
+      setStatus(`Loaded raw .ref content from ${sourceName}.`, "ok");
+    }
 
-    <div class="grid-2">
-      <div>
-        <label for="projectName">Project Name</label>
-        <input id="projectName" type="text" value="Mercwar AVIS Workspace" placeholder="e.g. My Retro Space Game" />
-        <span class="hint">The title of your app, game, or website.</span>
-      </div>
+    async function loadFromUrl() {
+      let url = els.datalakeUrl.value.trim();
+      if (!url) {
+        setStatus("Enter a URL first.", "err");
+        return;
+      }
+      if (url.includes("github.com/") && url.includes("/blob/")) {
+        url = url.replace("github.com/", "raw.githubusercontent.com/").replace("/blob/", "/");
+      }
 
-      <div>
-        <label for="windowRole">AI Assistant Specialty</label>
-        <select id="windowRole">
-          <option value="AVIS Header/Body Build Engine">General Software &amp; App Builder</option>
-          <option value="Game &amp; Simulation Engine Forge">2D / Browser Game Developer</option>
-          <option value="Full-Stack Web Module Forge">Website &amp; Web App Developer</option>
-          <option value="Datalake &amp; JSON Node Compiler">Data &amp; JSON Pipeline Builder</option>
-          <option value="CLI &amp; Automation Script Forge">Command-Line &amp; Automation Script Builder</option>
-        </select>
-        <span class="hint">Sets the AI's focus and coding style for this chat session.</span>
-      </div>
+      setStatus("Fetching from AVIS-DATALAKE...");
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        applyLoadedData(text, url);
+      } catch (err) {
+        setStatus(`Load failed (${err.message}). Check URL or CORS headers on server.`, "err");
+      }
+    }
 
-      <div>
-        <label for="targetStack">Programming Languages &amp; Tools</label>
-        <input id="targetStack" type="text" value="Vanilla JS / HTML5 / JSON" placeholder="e.g. Python, React, HTML/CSS/JS" />
-        <span class="hint">The tech stack you want the AI to write code in.</span>
-      </div>
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(`Copied ${label} to clipboard.`, "ok");
+      } catch (_) {
+        setStatus(`Clipboard write blocked; select and copy manually.`, "err");
+      }
+    }
 
-      <div>
-        <label for="directories">Project Folder Structure</label>
-        <input id="directories" type="text" value="/VERSION 1/, /VERSION 2/, /VERSION 3/, /dl/, /SYMBOLIC/, /GEMINI/" />
-        <span class="hint">Folders the AI is allowed to organize files into.</span>
-      </div>
-    </div>
-  </section>
+    els.loadRemoteBtn.addEventListener("click", loadFromUrl);
+    els.syncFromRawBtn.addEventListener("click", () => {
+      applyLoadedData(els.rawRefContent.value, "Raw Textarea");
+    });
+    els.refreshPreviewBtn.addEventListener("click", updatePreview);
+    els.copyRawBtn.addEventListener("click", () => copyText(els.rawRefContent.value, "Raw .REF"));
+    els.copyJsonBtn.addEventListener("click", () => copyText(els.jsonOutput.value, "Datalake JSON Record"));
 
-  <!-- STEP 2: LOAD READY-MADE BLUEPRINTS (.REF PACKS) -->
-  <section class="card">
-    <h2>Step 2: Choose a Program Pack (Optional)</h2>
-    <p class="hint section-lead">
-      Load a pre-built file Programs from the server so the AI already knows all the files, functions, and connections your project needs.
-    </p>
+    els.localRefPicker.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      applyLoadedData(await file.text(), file.name);
+      e.target.value = "";
+    });
 
-    <div class="grid-2">
-      <div>
-        <label for="serverPackSelect">Choose a Starter Program</label>
-        <select id="serverPackSelect">
-          <option value="">Loading available Programs...</option>
-        </select>
-      </div>
-      <div class="btn-row align-end">
-        <button type="button" id="loadServerPackBtn">Add Selected Programs</button>
-        <button type="button" id="loadAllServerPacksBtn" class="secondary">Add All Programs</button>
-      </div>
-    </div>
+    document.querySelectorAll("#refForm input, #refForm select, #refForm textarea").forEach((input) => {
+      input.addEventListener("input", updatePreview);
+      input.addEventListener("change", updatePreview);
+    });
 
-    <div id="resourcePackPills" class="pill-list"></div>
-
-    <div class="label-bar status-bar-gap">
-      <span class="hint no-margin">
-        <strong><span id="headerCount">0</span> file blueprints</strong> currently loaded into your AI setup.
-      </span>
-      <button type="button" id="clearHeadersBtn" class="danger small">Remove All</button>
-    </div>
-
-    <details class="manual-drawer">
-      <summary>Inspect, Edit, or Upload Custom Programs</summary>
-
-      <div class="btn-row">
-        <button type="button" id="pickFolderBtn" class="secondary small">Upload Folder from Computer</button>
-        <button type="button" id="pickFilesBtn" class="secondary small">Upload .REF or SOURCE</button>
-        <input id="folderInput" type="file" webkitdirectory directory multiple hidden />
-        <input id="fileInput" type="file" multiple hidden />
-      </div>
-
-      <div class="grid-3 row-gap">
-        <div>
-          <label for="modId">File ID</label>
-          <input id="modId" type="text" placeholder="e.g. PLAYER-CTRL-001" />
-        </div>
-        <div>
-          <label for="modPath">File Path</label>
-          <input id="modPath" type="text" placeholder="e.g. /engine/player.js" />
-        </div>
-        <div>
-          <label for="modDeps">Depends On (File IDs)</label>
-          <input id="modDeps" type="text" placeholder="e.g. GAME-LOOP-001" />
-        </div>
-      </div>
-
-      <div class="grid-2 row-gap">
-        <div>
-          <label for="modExports">Functions Provided</label>
-          <input id="modExports" type="text" placeholder="e.g. movePlayer(x, y) -> Void" />
-        </div>
-        <div>
-          <label for="modSchema">Data Format</label>
-          <input id="modSchema" type="text" placeholder='e.g. { x: "number", y: "number" }' />
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" id="addHeaderBtn" class="secondary small">+ Add to draft</button>
-      </div>
-
-      <div class="row-gap">
-        <label for="initialHeaders">Raw Programs Registry (AVIS.REF)</label>
-        <textarea id="initialHeaders" placeholder="Loaded file blueprints appear here..."></textarea>
-      </div>
-    </details>
-  </section>
-
-  <!-- STEP 3: COPY & PASTE INTO AI CHAT -->
-  <section class="card">
-  <h1><font color="#cbdc19">Program Draft</font></h1>
-    <h2>Step 3: Copy &amp; Paste this Into Your AI Chat Window</h2>
-    <p class="hint section-lead">
-      Open a brand-new chat in your favorite AI tool, paste the script below as your <strong>first message</strong>, and wait for it to confirm it is ready.
-    </p>
-
-    <div class="btn-row toolbar-top">
-      <button type="button" id="copyBtn">Copy Setup Script to Clipboard</button>
-      <button type="button" id="generateBtn" class="secondary">Refresh Script</button>
-      <button type="button" id="downloadKernelBtn" class="secondary">Save as .txt</button>
-      <button type="button" id="downloadRefBtn" class="secondary">Save Blueprint (.REF)</button>
-        <span id="status"></span>
-    </div>
-
-    <textarea id="output" readonly></textarea>
-
-    <div class="command-guide hint">
-      <strong>How to talk to the AI after pasting:</strong><br />
-      &bull; Type <code>/headers</code> to have the AI plan out new files for your project.<br />
-      &bull; Type <code>/body FILE-ID</code> (for example, <code>/body GAME-LOOP-001</code>) to generate the full code for one file at a time.<br />
-      &bull; Type <code>/check</code> to make sure all your planned files connect together without errors.
-    </div>
-  </section>
-
-  <script src="app/avisEngine.js?v=6"></script>
-  <script src="app/avisStudioUI.js?v=6"></script>
- 
+    updatePreview();
+  </script>
 </body>
 </html>
